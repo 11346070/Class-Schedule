@@ -506,7 +506,7 @@ class CourseDataStore:
             with transaction.atomic():
                 try:
                     course = (
-                        Course.objects.select_for_update().select_related("semester").get(pk=course_id)
+                        Course.objects.select_for_update(of=("self",)).select_related("semester").get(pk=course_id)
                     )
                 except Course.DoesNotExist:
                     return False, "課程不存在"
