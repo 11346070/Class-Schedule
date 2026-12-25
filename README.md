@@ -1,6 +1,15 @@
 # 個人課表維護系統
 
-Django 期中專題。學生可查課、選課、退選、收藏、查看每週課表與畢業學分進度。展示用課程、帳號與選課結果已內建，clone 後即可登入查看。
+Django 期中專題。學生可查課、選課、退選、收藏、查看每週課表與畢業學分進度。
+
+## 線上展示
+
+- **學生前台** [https://class-schedule-demo.onrender.com](https://class-schedule-demo.onrender.com)
+- **管理後台** [https://class-schedule-demo.onrender.com/admin/](https://class-schedule-demo.onrender.com/admin/)
+- **學生展示帳號** `demo`，密碼 `ClassDemo2026`。
+- **管理員** `admin`，請使用管理員專用密碼。可登入後台後修改密碼。
+
+網站使用 Render 免費服務與 Neon PostgreSQL。閒置後首次開啟可能需要等待服務啟動。展示帳號供公開測試，請勿輸入真實個資。
 
 ## 系統功能
 
@@ -42,7 +51,7 @@ Django 期中專題。學生可查課、選課、退選、收藏、查看每週�
 ## 技術架構
 
 - **後端：** Python、Django 6（6.0 以上、6.2 以下）
-- **資料庫：** SQLite、Django ORM，登入狀態存於資料庫
+- **資料庫：** 本機使用 SQLite，線上使用 Neon PostgreSQL；透過 Django ORM 存取，登入狀態存於資料庫
 - **前端：** Django Templates、原生 CSS、JavaScript
 - **後台介面：** django-simpleui
 - **其他：** CSRF 防護、Django 密碼驗證、選課交易與列鎖定、上傳檔案內容檢查
@@ -79,23 +88,20 @@ python manage.py migrate
 python manage.py runserver 127.0.0.1:8000
 ```
 
-展示帳號密碼皆為 `ClassDemo2026`。
+本機附帶的展示帳號預設密碼為 `ClassDemo2026`。線上管理員密碼另行設定。
 
 | 用途 | 帳號 | 登入後可看到 |
 | --- | --- | --- |
 | 學生前台 | `demo` | 課表、收藏、評價與歷年成績 |
-| 管理後台 | `admin` | http://127.0.0.1:8000/admin/ |
+| 本機管理後台 | `admin` | http://127.0.0.1:8000/admin/ |
 
 十分鐘展示步驟見 `docs/展示操作說明.pdf`。資料若被改動，執行 `python manage.py seed_demo` 可還原。
 
-## 系統網址
-
-- **前台：** http://127.0.0.1:8000
-- **後台：** http://127.0.0.1:8000/admin/
+本機前台位於 http://127.0.0.1:8000，後台位於 http://127.0.0.1:8000/admin/。免費部署步驟見 [免費部署指南](docs/免費部署指南.md)。
 
 ## 注意事項
 
-- 本專案以本機執行為主，供課堂展示與測試使用。展示帳號與密碼寫在上方，請不要放入真實個資。
+- 本專案供課堂展示與測試使用。請勿放入真實個資。線上新上傳的頭貼與 PDF 可能在 Render 服務重啟或重新部署後遺失。
 - `db.sqlite3` 與展示用課程大綱納入版本控制。`.env`、`.venv/` 與頭貼不納入。
 - 新帳號預設學分上限 25、退選下限 9。畢業門檻預設 128 學分（必修 60、選修 40、通識 28）。
 - 展示學生的退選下限為 20；資訊模組學分限制為 3～6。以上皆可於後台調整，前台重新整理後更新。
